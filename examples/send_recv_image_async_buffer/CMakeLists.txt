@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-FileCopyrightText: Copyright (c) 2023-2024 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,20 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-cmake_minimum_required(VERSION 3.20)
-project(send_recv_image_async_buffer CXX)
 
-find_package(holoscan 2.7 REQUIRED CONFIG
-             PATHS "/opt/nvidia/holoscan" "/workspace/holoscan-sdk/install")
+add_subdirectory(cpp)
 
-add_executable(send_recv_image_async_buffer
-  send_recv_image_async_buffer.cpp
-  image_tx_async_op.hpp
-  image_rx_async_op.hpp
-  stb_image.h
-  stb_image_write.h
-)
+file(RELATIVE_PATH app_relative_dest_path ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
 
-target_link_libraries(send_recv_image_async_buffer
-  holoscan::core
+install(
+  FILES README.md
+  DESTINATION "${app_relative_dest_path}"
+  COMPONENT "holoscan-examples"
 )

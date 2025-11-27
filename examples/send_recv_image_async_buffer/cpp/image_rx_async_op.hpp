@@ -62,17 +62,23 @@ class ImageRxAsyncOp : public Operator {
     if (count_ == 100) {
       std::string output_file = output_path_.get();
       
+      // Helper function to check if string ends with suffix
+      auto ends_with = [](const std::string& str, const std::string& suffix) {
+        if (str.length() < suffix.length()) return false;
+        return str.compare(str.length() - suffix.length(), suffix.length(), suffix) == 0;
+      };
+      
       // Determine output format based on file extension
       bool success = false;
-      if (output_file.ends_with(".png") || output_file.ends_with(".PNG")) {
+      if (ends_with(output_file, ".png") || ends_with(output_file, ".PNG")) {
         success = stbi_write_png(output_file.c_str(), 
                                 image_data->width, 
                                 image_data->height, 
                                 image_data->channels, 
                                 image_data->data.data(), 
                                 image_data->width * image_data->channels);
-      } else if (output_file.ends_with(".jpg") || output_file.ends_with(".jpeg") || 
-                 output_file.ends_with(".JPG") || output_file.ends_with(".JPEG")) {
+      } else if (ends_with(output_file, ".jpg") || ends_with(output_file, ".jpeg") || 
+                 ends_with(output_file, ".JPG") || ends_with(output_file, ".JPEG")) {
         success = stbi_write_jpg(output_file.c_str(), 
                                 image_data->width, 
                                 image_data->height, 
